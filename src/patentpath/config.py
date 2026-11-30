@@ -44,6 +44,11 @@ class Settings(BaseSettings):
     ingest_job_timeout: int = 60
     ingest_max_tries: int = 3
 
+    # Chunking (Day 11). Sizes are in tokens: about 4 characters each.
+    chunk_strategy: Literal["fixed", "structure"] = "structure"
+    chunk_tokens: int = 400  # the most a chunk may hold
+    chunk_overlap: int = 60  # tokens repeated between neighbours (fixed strategy only)
+
     # Optional Cloudflare R2 object storage.
     r2_account_id: str = ""
     r2_access_key_id: str = ""

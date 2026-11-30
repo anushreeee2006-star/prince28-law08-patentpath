@@ -640,21 +640,168 @@ Conclusion: content summaries/topics were accurate in this sample, but language 
 ## Answer key
 
 ### 1. What are the basic requirements for an invention to be patentable in India?
-- **Answer:** The invention must be novel, involve an inventive step, and be capable of industrial application. It must also not fall under the exclusions in Sections 3 and 4 of the Patents Act.
-- **Source:** IP India — Which Inventions Can Be Patented
-- **Reference:** Sections 2(1)(j), 2(1)(l), 2(1)(ja), 2(1)(ac), 3 and 4.
-- **URL:** https://ipindia.gov.in/pages/patents/learn/basics-of-patents/which-inventions-can-be-patented
+- **Answer:** It must be a new invention, involve an inventive step, and be capable of industrial application. It must also not be excluded by Sections 3 or 4.
+- **Source:** The Patents Act, 1970, as amended till 01-08-2024
+- **Reference:** Sections 2(1)(j), 2(1)(ja), 2(1)(ac), 3 and 4.
+- **Document / page:** Official IP India Patents Act PDF, printed page 8; Section 3 on pages 9-10.
+- **URL:** https://ipindia.gov.in/frontend/pdf/patents/1_113_1_The_Patents_Act__1970___incorporating_all_amendments_till_1-08-2024.pdf
 
 ### 2. What does Section 3(k) of the Patents Act exclude?
 - **Answer:** Mathematical or business methods, computer programs per se, and algorithms are excluded from patentability under Section 3(k).
-- **Source:** IP India — Section 3, What are not inventions
+- **Source:** The Patents Act, 1970
 - **Reference:** Section 3(k).
-- **URL:** https://www.ipindia.gov.in/acts/patent-act-1970/section-3
+- **Document / page:** Official IP India Patents Act PDF, printed page 10.
+- **URL:** https://ipindia.gov.in/frontend/pdf/patents/1_113_1_The_Patents_Act__1970___incorporating_all_amendments_till_1-08-2024.pdf
 
-### 3. What is the difference between a provisional and complete specification?
-- **Answer:** A provisional specification describes the invention at the provisional stage. A complete specification must provide the full description, operation or use, the best method known to the applicant, and claims defining the protection sought. A complete specification must be filed within 12 months of a provisional application or the application is deemed abandoned.
-- **Source:** IP India — Sections 9 and 10, Patent Act 1970
-- **Reference:** Sections 9(1) and 10(4).
+### 3. What is the filing fee for a student applying for a patent in their own name?
+- **Answer:** A student applying as an individual is generally in the natural-person applicant category. The basic e-filing fee is ₹1,600 for an application with up to 30 pages and 10 claims. Additional pages or claims may attract extra fees. Confirm the applicant category and current fee before filing.
+- **Source:** IP India, First Schedule Fees
+- **Reference:** Entry 1, Form 1, application for a patent.
+- **Document / page:** Official IP India Schedule 1 PDF, PDF page 1.
+- **URL:** https://ipindia.gov.in/frontend/pdf/forms_and_official_fees/Schedule_1.pdf
+
+### 4. For a soil-moisture sensor, low-cost circuit and mobile app that schedules irrigation, what may be patentable and what are the risks?
+- **Answer:** A new sensor or circuit arrangement with a genuine technical improvement may be worth assessing. Risks include a mere aggregation of known devices under Section 3(f), a method of agriculture under Section 3(h), and a computer program per se or algorithm under Section 3(k). A prior-art search and claim-focused review are needed; this is only a preliminary screen.
+- **Source:** The Patents Act, 1970
+- **Reference:** Sections 2(1)(j), 2(1)(ja), 3(f), 3(h) and 3(k).
+- **Document / page:** Official IP India Patents Act PDF, printed pages 8 and 10.
+- **URL:** https://ipindia.gov.in/frontend/pdf/patents/1_113_1_The_Patents_Act__1970___incorporating_all_amendments_till_1-08-2024.pdf
+
+### 5. What is the difference between a provisional and complete specification?
+- **Answer:** A provisional specification is filed at an early stage to describe the invention. A complete specification must fully describe the invention and its operation or use, disclose the best method known to the applicant, and include claims defining the protection sought. The complete specification must be filed within 12 months after the provisional application, or the application is deemed abandoned.
+- **Source:** The Patents Act, 1970
+- **Reference:** Sections 9(1) and 10(1), 10(4).
+- **Document / page:** Official IP India Patents Act PDF, printed pages 11-12.
+- **URL:** https://ipindia.gov.in/frontend/pdf/patents/1_113_1_The_Patents_Act__1970___incorporating_all_amendments_till_1-08-2024.pdf
+
+### 6. Will my patent definitely be granted?
+- **Answer:** No. Grant cannot be guaranteed. The application is examined and may face objections, including objections about novelty, inventive step, industrial applicability, excluded subject matter, or the specification and claims. The outcome depends on the application and examination.
+- **Source:** The Patents Act, 1970
+- **Reference:** Sections 2(1)(j), 3 and 12-15.
+- **Document / page:** Official IP India Patents Act PDF, printed pages 8-10; see also the examination provisions in Chapter IV.
+- **URL:** https://ipindia.gov.in/frontend/pdf/patents/1_113_1_The_Patents_Act__1970___incorporating_all_amendments_till_1-08-2024.pdf
+
+### 7. Is a method of agriculture patentable in India?
+- **Answer:** A method of agriculture or horticulture is excluded under Section 3(h). However, a separately claimed technical product or device used in agriculture must be assessed on its own facts and against all patentability requirements.
+- **Source:** The Patents Act, 1970
+- **Reference:** Section 3(h).
+- **Document / page:** Official IP India Patents Act PDF, printed page 10.
+- **URL:** https://ipindia.gov.in/frontend/pdf/patents/1_113_1_The_Patents_Act__1970___incorporating_all_amendments_till_1-08-2024.pdf
+
+### 8. If I file a provisional application, when must I file the complete specification?
+- **Answer:** Within 12 months from the provisional application’s filing date. If it is not filed within that period, the application is deemed abandoned under Section 9(1).
+- **Source:** The Patents Act, 1970
+- **Reference:** Section 9(1).
+- **Document / page:** Official IP India Patents Act PDF, printed page 11.
+- **URL:** https://ipindia.gov.in/frontend/pdf/patents/1_113_1_The_Patents_Act__1970___incorporating_all_amendments_till_1-08-2024.pdf
+
+### 9. How long does a patent last in India?
+- **Answer:** The term of a patent is generally 20 years from the filing date, subject to the Act and payment of renewal fees.
+- **Source:** The Patents Act, 1970
+- **Reference:** Section 53(1) and 53(2).
+- **Document / page:** Official IP India Patents Act PDF, printed page 30.
+- **URL:** https://ipindia.gov.in/frontend/pdf/patents/1_113_1_The_Patents_Act__1970___incorporating_all_amendments_till_1-08-2024.pdf
+
+### 10. Which forms are commonly used to apply for a patent and submit the specification?
+- **Answer:** Form 1 is the application for grant of a patent. Form 2 is used for the provisional or complete specification. The correct forms and supporting documents depend on the application and applicant’s circumstances.
+- **Source:** IP India, Forms and Official Fees; The Patents Act, 1970
+- **Reference:** Section 7; Form 1 and Form 2.
+- **Document / page:** Official IP India Schedule 1 PDF, PDF page 1; Patents Act PDF, printed page 10.
 - **URLs:**
-  - https://www.ipindia.gov.in/acts/patent-act-1970/section-9
-  - https://ipindia.gov.in/acts/patent-act-1970/section-10
+  - https://ipindia.gov.in/frontend/pdf/forms_and_official_fees/Schedule_1.pdf
+  - https://ipindia.gov.in/frontend/pdf/patents/1_113_1_The_Patents_Act__1970___incorporating_all_amendments_till_1-08-2024.pdf
+
+## D11 · Chunking: two strategies
+
+<!-- chunks:start -->
+| | fixed | structure |
+|---|---|---|
+| Documents | 1,835 | 1,835 |
+| Chunks | 152,455 | 31,231 |
+| Parents (bigger context) | 0 | 10,861 |
+| Tokens in all chunks | 16,859,247 | 11,188,763 |
+| Smallest | 1 | 3 |
+| 10% are below | 7 | 246 |
+| Median | 39 | 395 |
+| 90% are below | 397 | 400 |
+| Largest | 400 | 462 |
+| Tiny (under 20 tokens) | 38,652 | 26 |
+| Over the limit | 0 | 2,511 |
+| Exact duplicates | 131,120 | 22,172 |
+| Document with most chunks | sql-databases-6eaa8677 (0.6%) | Release Notes (1.9%) |
+| of kind `code` | 0 | 353 |
+| of kind `list` | 0 | 1,072 |
+| of kind `table` | 0 | 26 |
+| of kind `text` | 152,455 | 29,780 |
+
+Chunk limit: 400 tokens. Histogram (tokens: chunks):
+
+```
+fixed
+       0-49 ############################## 97357
+      50-99 ######                         20490
+    100-199                                548
+    200-299                                1004
+    300-399 ##########                     31419
+    400-599 #                              1637
+    600-999                                0
+      1000+                                0
+structure
+       0-49                                125
+      50-99 #                              595
+    100-199 ##                             1759
+    200-299 ###                            2435
+    300-399 ############################## 22205
+    400-599 ######                         4112
+    600-999                                0
+      1000+                                0
+```
+<!-- chunks:end -->
+
+## D11 · Personal chunking decision
+
+### 10 spot checks
+
+| Strategy | Document | Page | Tokens | Stands alone? | Problem / observation |
+|---|---|---:|---:|---|---|
+| structure | index-c1741f3a | 15 | 400 | No | JSON document listing; no useful standalone explanation |
+| structure | testing-1fb9c010 | 15 | 390 | No | Mixed Chinese Markdown and GitHub page content |
+| structure | testing-1fb9c010 | 10 | 397 | No | GitHub navigation HTML |
+| structure | index-285d6be0 | 10 | 399 | No | GitHub navbar HTML |
+| structure | response-model-e1088876 | 15 | 398 | No | HTML and multilingual scraped content |
+| fixed | server-sent-events-c29f895b | 15 | 30 | No | Tooltip JSON fragment |
+| fixed | server-sent-events-c29f895b | 15 | 397 | No | SVG/navigation markup |
+| fixed | static-files-e8f24060 | 15 | 31 | No | Small JSON fragment |
+| fixed | stream-json-lines-004df319 | 4 | 3 | No | MIME-type fragment |
+| fixed | response-model-e1088876 | 15 | 15 | No | Encoded code-tag fragment |
+
+### Question 1 · "What is a provisional patent specification?"
+
+- **Structure chunk:** Not found in the inspected sample or current ingested-page search.
+- **Fixed chunk:** Not found in the inspected sample or current ingested-page search.
+- Searches for "provisional patent specification", "provisional patent", and "provisional" across ingested pages returned 0 matches.
+- IP India Patents Rules 2003 was successfully ingested (Document ID 21; 1 page), but its page text contains no "provisional" match.
+- No answer-key chunk ID or page number could be verified. Do not invent one or treat the GitHub HTML page 12 chunk as an answer-key chunk.
+
+### My decision
+
+- **Chosen strategy:** structure.
+- **Statistics:** structure median is 395 tokens, compared with fixed median 39; fixed has 38,652 tiny chunks and 131,120 exact duplicates, while structure has 26 tiny chunks and 22,172 duplicates.
+- **Spot-check finding:** fixed samples were mostly tiny JSON/MIME fragments or SVG/navigation markup. Structure samples were also noisy scraped HTML/JSON, but structure gives much more usable chunk size and preserves more meaningful document units.
+- **Chunk size:** 400 tokens. This is the configured limit and gives chunks near the measured structure median. Some structure chunks exceed the limit (2,511), so I will review those later if needed.
+- **What went wrong and how I fixed it:** Windows console CP1252 could not print multilingual chunk text and raised `UnicodeEncodeError`. Setting `$env:PYTHONIOENCODING='utf-8'` allowed the spot-check output to print.
+
+## D11 · Step 5 — Worker chunk storage and metadata refresh
+
+- Worker chunks parsed document pages using the configured chunk strategy, token limit, and overlap.
+- Existing chunks for the same strategy are not duplicated.
+- If extraction fails, chunks are committed before the extraction error is retried or marked failed.
+- When extraction later succeeds, metadata on existing chunks is refreshed.
+- Chunk store integration tests: 4 passed (persistence, parent-child links, replacement, strategy existence, and metadata refresh).
+- Worker extraction-failure/retry integration test: passed.
+- Full integration suite: 22 passed.
+- Unit suite: 156 passed.
+- Total tests: 178 passed.
+- Ruff lint: passed.
+- Ruff format: 107 files already formatted.
+- Result: all executed tests and code-quality checks passed. Optional urllib3 SOCKS/PySocks dependency warning remains.
