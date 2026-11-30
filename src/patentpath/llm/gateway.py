@@ -396,7 +396,7 @@ class LLMGateway:
 
 
 def build_gateway(settings: Settings, recorder: Recorder | None = None) -> LLMGateway:
-    """Primary = Groq, fallback = Gemini. A provider without an API key is left out."""
+    """Primary = Gemini, fallback = Groq. Providers without API keys are omitted."""
     wanted = [
         (
             "gemini",
@@ -412,7 +412,17 @@ def build_gateway(settings: Settings, recorder: Recorder | None = None) -> LLMGa
         ),
     ]
     providers = [
-        OpenAICompatProvider(name, url, key, model, timeout=settings.llm_timeout_seconds)
+        OpenAICompatProvider(
+            name,
+            url,
+            key,
+            model,
+            timeout=(
+                settings.llm_primary_timeout_seconds
+                if name == "gemini"
+                else settings.llm_fallback_timeout_seconds
+            ),
+        )
         for name, url, key, model in wanted
         if key
     ]
