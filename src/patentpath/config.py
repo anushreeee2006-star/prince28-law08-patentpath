@@ -29,6 +29,8 @@ class Settings(BaseSettings):
     llm_primary_base_url: str = "https://generativelanguage.googleapis.com/v1beta/openai"
     llm_fallback_base_url: str = "https://api.groq.com/openai/v1"
     llm_timeout_seconds: float = 60.0
+    llm_primary_timeout_seconds: float = 20.0
+    llm_fallback_timeout_seconds: float = 45.0
     usd_inr: float = 95.0  # rupees per US dollar, for cost estimates
     prompts_dir: Path = Path("prompts")
 

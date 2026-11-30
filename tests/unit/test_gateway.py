@@ -5,6 +5,7 @@ import json
 import httpx
 import pytest
 
+from patentpath.config import Settings
 from patentpath.llm.gateway import (
     CircuitBreaker,
     FakeLLM,
@@ -14,6 +15,7 @@ from patentpath.llm.gateway import (
     LLMUnavailable,
     OpenAICompatProvider,
     Reply,
+    build_gateway,
     cost_inr,
 )
 
@@ -306,3 +308,29 @@ async def test_fake_llm_records_messages_and_options():
             "response_format": response_format,
         }
     ]
+
+
+@pytest.mark.asyncio
+async def test_build_gateway_uses_separate_provider_timeouts():
+    settings = Settings(
+        gemini_api_key="test-placeholder",  # pragma: allowlist secret
+        groq_api_key="test-placeholder",  # pragma: allowlist secret
+        llm_primary_timeout_seconds=20.0,
+        llm_fallback_timeout_seconds=45.0,
+    )
+    gateway = build_gateway(settings)
+
+    try:
+        providers = {provider.name: provider for provider in gateway.providers}
+
+        assert "gemini" in providers
+        assert "groq" in providers
+
+        assert providers["gemini"]._client.timeout.read == 20.0
+        assert providers["groq"]._client.timeout.read == 45.0
+
+        assert providers["gemini"]._client.timeout.connect == 10.0
+        assert providers["groq"]._client.timeout.connect == 10.0
+    finally:
+        for provider in gateway.providers:
+            await provider._client.aclose()
