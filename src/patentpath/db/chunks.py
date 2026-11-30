@@ -85,11 +85,11 @@ class ChunkRepository:
         children = [piece for piece in pieces if piece.kind != "parent"]
 
         metadata = chunk_metadata(document)
-        parent_ids: dict[int, int] = {}
+        parent_count = len(parents)
 
-        # Parent ordinals occupy the first range.
-        for parent in parents:
-            row = Chunk(
+        # Insert all parents in one batch.
+        parent_rows = [
+            Chunk(
                 document_id=document.id,
                 parent_id=None,
                 strategy=strategy,
@@ -103,19 +103,23 @@ class ChunkRepository:
                 sha256=parent.sha256,
                 text=parent.text,
             )
-            self.session.add(row)
-            await self.session.flush()
-            parent_ids[parent.ordinal] = row.id
+            for parent in parents
+        ]
 
-        # Child ordinals start after the parent ordinal range.
-        parent_count = len(parents)
+        self.session.add_all(parent_rows)
+        await self.session.flush()
 
-        for child in children:
-            parent_db_id = parent_ids.get(child.parent_id) if child.parent_id is not None else None
+        parent_ids = {
+            parent.ordinal: row.id for parent, row in zip(parents, parent_rows, strict=True)
+        }
 
-            row = Chunk(
+        # Insert all children in one batch.
+        child_rows = [
+            Chunk(
                 document_id=document.id,
-                parent_id=parent_db_id,
+                parent_id=(
+                    parent_ids.get(child.parent_id) if child.parent_id is not None else None
+                ),
                 strategy=strategy,
                 ordinal=parent_count + child.ordinal,
                 kind=child.kind,
@@ -127,9 +131,12 @@ class ChunkRepository:
                 sha256=child.sha256,
                 text=child.text,
             )
-            self.session.add(row)
+            for child in children
+        ]
 
+        self.session.add_all(child_rows)
         await self.session.flush()
+
         return len(pieces)
 
     async def refresh_metadata(self, document_id: int | None = None) -> int:
