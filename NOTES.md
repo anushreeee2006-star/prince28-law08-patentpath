@@ -716,23 +716,23 @@ Conclusion: content summaries/topics were accurate in this sample, but language 
 <!-- chunks:start -->
 | | fixed | structure |
 |---|---|---|
-| Documents | 1,835 | 1,835 |
-| Chunks | 152,455 | 31,231 |
-| Parents (bigger context) | 0 | 10,861 |
-| Tokens in all chunks | 16,859,247 | 11,188,763 |
+| Documents | 1,835 | 1,837 |
+| Chunks | 152,455 | 31,495 |
+| Parents (bigger context) | 0 | 10,947 |
+| Tokens in all chunks | 16,859,247 | 11,284,844 |
 | Smallest | 1 | 3 |
 | 10% are below | 7 | 246 |
 | Median | 39 | 395 |
 | 90% are below | 397 | 400 |
 | Largest | 400 | 462 |
 | Tiny (under 20 tokens) | 38,652 | 26 |
-| Over the limit | 0 | 2,511 |
-| Exact duplicates | 131,120 | 22,172 |
-| Document with most chunks | sql-databases-6eaa8677 (0.6%) | Release Notes (1.9%) |
+| Over the limit | 0 | 2,517 |
+| Exact duplicates | 131,120 | 22,371 |
+| Document with most chunks | sql-databases-6eaa8677 (0.6%) | Release Notes (1.8%) |
 | of kind `code` | 0 | 353 |
 | of kind `list` | 0 | 1,072 |
 | of kind `table` | 0 | 26 |
-| of kind `text` | 152,455 | 29,780 |
+| of kind `text` | 152,455 | 30,044 |
 
 Chunk limit: 400 tokens. Histogram (tokens: chunks):
 
@@ -748,11 +748,11 @@ fixed
       1000+                                0
 structure
        0-49                                125
-      50-99 #                              595
-    100-199 ##                             1759
-    200-299 ###                            2435
-    300-399 ############################## 22205
-    400-599 ######                         4112
+      50-99 #                              597
+    100-199 ##                             1773
+    200-299 ###                            2455
+    300-399 ############################## 22409
+    400-599 ######                         4136
     600-999                                0
       1000+                                0
 ```
