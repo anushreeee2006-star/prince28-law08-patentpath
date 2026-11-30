@@ -232,7 +232,13 @@ def main() -> int:
             status, body = call(f"{base}/health")
             version = str(body.get("version"))[:7] if isinstance(body, dict) else "?"
             check("LIVE", f"/health → {status}, version {version}", status == 200, "Render → Logs")
-            status, body = call(f"{base}/v1/chat", {"message": "Reply with OK.", "stream": False})
+            status, body = call(
+                f"{base}/v1/chat",
+                {
+                    "message": "What are the requirements for patentability in India?",
+                    "stream": False,
+                },
+            )
             who = body.get("provider") if isinstance(body, dict) else None
             check(
                 "LIVE",

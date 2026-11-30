@@ -97,7 +97,7 @@ Lead time was measured from pull request merge to successful production smoke te
 | #7 | #9 | 14:42:30 | 14:44:24 | 1 min 54 sec |
 
 - Average change lead time: 2 min 5 sec (124.67 seconds).
-- Slowest step: Smoke test live deployment (26Ã¢â‚¬â€œ27 seconds).
+- Slowest step: Smoke test live deployment (26–27 seconds).
 - All three measured CD runs completed successfully.
 
 ## D03 - PostgreSQL EXPLAIN ANALYZE and GIN Index Evidence
@@ -172,7 +172,7 @@ EXPLAIN ANALYZE confirmed the normal planner behavior and verified that the GIN 
 - Recovery test: temporarily deleted the Form 3 PDF; rerun restored it.
 - Existing FastAPI corpus was preserved.
 
-## D06 Â· Collecting the corpus
+## D06 · Collecting the corpus
 
 - Start target: Act + Rules + Office Manual
 - Collected today: 16 files, 451 PDF pages, 7.48 MB (IP India corpus; 7 HTML files also collected)
@@ -273,6 +273,7 @@ EXPLAIN ANALYZE confirmed the normal planner behavior and verified that the GIN 
 - Missing source URLs: 0.
 - 0 failures out of 1,716 downloaded corpus files; 20 Schedule_2 entries share one source PDF and have distinct external IDs and hashes.
 
+<!-- parsers:start -->
 <!-- STEP 5 PARSER COMPARISON START -->
 ### Step 5 - Ten hard files parser comparison
 
@@ -281,16 +282,16 @@ PDF parsers: PyMuPDF and pypdf. HTML parsers: Trafilatura and strip-tags. Text/d
 
 | File | Parsers (A / B) | Pages | A found | B found | Time (A / B) | Better, why |
 |---|---|---:|---|---|---|---|
-| 7fdd559b-1ff8-4a87-8c36-033e7356b39b-9c1fa2de.pdf | pymupdf / pypdf | 67 / 67 | 148,067 chars; 191 headings; 13 tables | 146,715 chars; 0 headings; 0 tables | 11.348s / 5.46s | PyMuPDF: both extract the contents, but PyMuPDF preserves heading structure (191 vs 0). |
-| e1adfe40-7af3-4180-ba04-2e0099c6dca5-825601cc.pdf | pymupdf / pypdf | 174 / 174 | 351,343 chars; 493 headings; 180 tables | 318,569 chars; 0 headings; 0 tables | 41.812s / 11.813s | PyMuPDF: both extract readable text; PyMuPDF preserves headings (493 vs 0), despite being slower. |
-| 2748c8f6-ca59-4bb9-b5e9-690a7a934136-e149111f.pdf | pymupdf / pypdf | 0 / 0 | FAILED: no_text_layer: 0 characters on 52 pages | FAILED: no_text_layer: almost no text on 52 pages | 5.457s / 0.09s | Neither: Both comparison parsers failed; separate Tesseract OCR test successfully recovered 52 pages and 87,422 characters (150 DPI, full-page OCR; latest verification). |
-| 73b5bf10-b04e-4f45-abef-87ff117315dc-dccb9293.pdf | pymupdf / pypdf | 69 / 69 | 242,921 chars; 177 headings; 0 tables | 241,650 chars; 0 headings; 0 tables | 15.976s / 7.673s | PyMuPDF: both extract readable Act text; PyMuPDF preserves headings (177 vs 0). |
-| 8a163997-d0d1-45ed-a657-725b31c44f3f-d3b56477.pdf | pymupdf / pypdf | 0 / 73 | FAILED: no_text_layer: 0 characters on 73 pages | 127,818 chars; 0 headings; 0 tables | 20.889s / 3.227s | pypdf: pypdf succeeded; pymupdf failed. |
-| 86c74a8b-b029-4b79-812a-d260b2f90368-3f1f5ca8.pdf | pymupdf / pypdf | 4 / 4 | 39,452 chars; 0 headings; 35 tables | 8,068 chars; 0 headings; 0 tables | 1.92s / 0.757s | pymupdf: Extracted 35 tables and 39,452 characters, compared with pypdf's 0 tables and 8,068 characters; verify table layout against the source. |
-| d7bed07b-5c56-404b-a0c8-152b4bd18f0f-c9215741.pdf | pymupdf / pypdf | 0 / 8 | FAILED: no_text_layer: 95 characters on 8 pages | 12,788 chars; 0 headings; 0 tables | 7.088s / 1.36s | pypdf: pypdf succeeded; pymupdf failed. |
-| forms-and-official-fees-78ff0e5f.html | trafilatura / strip-tags | 1 / 1 | 948 chars; 0 headings; 3 tables | 18,437 chars; 8 headings; 1 tables | 0.448s / 0.043s | trafilatura: Manual inspection confirmed the fees table in Markdown; strip-tags retained extensive unrelated navigation. |
-| basics-of-patents-593130e6.html | trafilatura / strip-tags | 1 / 1 | 2,079 chars; 0 headings; 0 tables | 19,546 chars; 9 headings; 0 tables | 0.245s / 0.04s | trafilatura: Manual inspection confirmed useful patent sections and bullet content; strip-tags retained navigation noise. |
-| faqs-d3efbe1e.html | trafilatura / strip-tags | 1 / 1 | 211 chars; 0 headings; 0 tables | 17,474 chars; 7 headings; 0 tables | 0.473s / 0.061s | Neither: Trafilatura extracted only a PDF-unavailable message; strip-tags mainly retained navigation, not FAQ answers. |
+| 7fdd559b-1ff8-4a87-8c36-033e7356b39b-9c1fa2de.pdf | pymupdf / pypdf | 67 / 67 | 148,067 chars; 191 headings; 13 tables | 146,715 chars; 0 headings; 0 tables | 5.508s / 2.69s | Needs review: Compare extracted content with the original PDF before choosing. |
+| e1adfe40-7af3-4180-ba04-2e0099c6dca5-825601cc.pdf | pymupdf / pypdf | 174 / 174 | 351,343 chars; 493 headings; 180 tables | 318,569 chars; 0 headings; 0 tables | 21.177s / 5.309s | Needs review: Compare extracted content with the original PDF before choosing. |
+| 2748c8f6-ca59-4bb9-b5e9-690a7a934136-e149111f.pdf | pymupdf / pypdf | 0 / 0 | FAILED: no_text_layer: Insufficient text across 52 pages | FAILED: no_text_layer: Insufficient text across 52 pages | 2.828s / 0.034s | Neither: Both comparison parsers failed; separate Tesseract OCR test successfully recovered 52 pages and 74,682 characters. |
+| 73b5bf10-b04e-4f45-abef-87ff117315dc-dccb9293.pdf | pymupdf / pypdf | 69 / 69 | 242,921 chars; 177 headings; 0 tables | 241,650 chars; 0 headings; 0 tables | 7.479s / 4.018s | Needs review: Compare extracted content with the original PDF before choosing. |
+| 8a163997-d0d1-45ed-a657-725b31c44f3f-d3b56477.pdf | pymupdf / pypdf | 73 / 73 | 549,038 chars; 0 headings; 0 tables | 127,818 chars; 0 headings; 0 tables | 9.93s / 1.607s | Needs review: Compare extracted content with the original PDF before choosing. |
+| 86c74a8b-b029-4b79-812a-d260b2f90368-3f1f5ca8.pdf | pymupdf / pypdf | 4 / 4 | 39,452 chars; 0 headings; 35 tables | 8,068 chars; 0 headings; 0 tables | 0.916s / 0.336s | pymupdf: Extracted 35 tables and 39,452 characters, compared with pypdf's 0 tables and 8,068 characters; verify table layout against the source. |
+| d7bed07b-5c56-404b-a0c8-152b4bd18f0f-c9215741.pdf | pymupdf / pypdf | 8 / 8 | 15,489 chars; 0 headings; 8 tables | 12,788 chars; 0 headings; 0 tables | 2.652s / 0.529s | Needs review: Compare extracted content with the original PDF before choosing. |
+| forms-and-official-fees-78ff0e5f.html | trafilatura / strip-tags | 1 / 1 | 948 chars; 0 headings; 3 tables | 18,437 chars; 8 headings; 1 tables | 0.473s / 0.023s | trafilatura: Manual inspection confirmed the fees table in Markdown; strip-tags retained extensive unrelated navigation. |
+| basics-of-patents-593130e6.html | trafilatura / strip-tags | 1 / 1 | 2,079 chars; 0 headings; 0 tables | 19,546 chars; 9 headings; 0 tables | 0.224s / 0.023s | trafilatura: Manual inspection confirmed useful patent sections and bullet content; strip-tags retained navigation noise. |
+| faqs-d3efbe1e.html | trafilatura / strip-tags | 1 / 1 | 211 chars; 0 headings; 0 tables | 17,474 chars; 7 headings; 0 tables | 0.294s / 0.023s | Neither: Trafilatura extracted only a PDF-unavailable message; strip-tags mainly retained navigation, not FAQ answers. |
 
 **Inspection note:** Compare extracted pages with original sources. Check tables, headings, repeated headers/footers and unwanted characters; higher character counts alone do not mean better extraction.
 
@@ -487,7 +488,7 @@ Day 9: Classmate reviewed the revised test-set question 'What objections has the
 
 - Reviewed 2 of the 5 extracted documents against their source text.
 - "Editor Support": extracted kind, year, and topics were reasonable; patent-specific fields were empty.
-- "Python Types परिचय": language, year, and topics were reasonable, but `doc_kind` was extracted as `other` even though the source explicitly calls itself a tutorial/refresher. Expected kind: `tutorial`.
+- "Python Types (sample document)": language, year, and topics were reasonable, but `doc_kind` was extracted as `other` even though the source explicitly calls itself a tutorial/refresher. Expected kind: `tutorial`.
 - Observation: the prompt may need to emphasize that explicit document-type descriptions such as "tutorial" should be preferred over `other`.
 
 
@@ -635,3 +636,25 @@ Conclusion: content summaries/topics were accurate in this sample, but language 
 - Important: the two token estimates use different methods (words × 1.3 versus characters ÷ 4), so this is an indicative comparison, not an exact tokenizer comparison.
 - Recovery incident: 40 documents and 61 pages restored from the historical Neon branch.
 - Recovery verification: SHA-256 matched for all 40/40 source files; database restoration was verified.
+
+## Answer key
+
+### 1. What are the basic requirements for an invention to be patentable in India?
+- **Answer:** The invention must be novel, involve an inventive step, and be capable of industrial application. It must also not fall under the exclusions in Sections 3 and 4 of the Patents Act.
+- **Source:** IP India — Which Inventions Can Be Patented
+- **Reference:** Sections 2(1)(j), 2(1)(l), 2(1)(ja), 2(1)(ac), 3 and 4.
+- **URL:** https://ipindia.gov.in/pages/patents/learn/basics-of-patents/which-inventions-can-be-patented
+
+### 2. What does Section 3(k) of the Patents Act exclude?
+- **Answer:** Mathematical or business methods, computer programs per se, and algorithms are excluded from patentability under Section 3(k).
+- **Source:** IP India — Section 3, What are not inventions
+- **Reference:** Section 3(k).
+- **URL:** https://www.ipindia.gov.in/acts/patent-act-1970/section-3
+
+### 3. What is the difference between a provisional and complete specification?
+- **Answer:** A provisional specification describes the invention at the provisional stage. A complete specification must provide the full description, operation or use, the best method known to the applicant, and claims defining the protection sought. A complete specification must be filed within 12 months of a provisional application or the application is deemed abandoned.
+- **Source:** IP India — Sections 9 and 10, Patent Act 1970
+- **Reference:** Sections 9(1) and 10(4).
+- **URLs:**
+  - https://www.ipindia.gov.in/acts/patent-act-1970/section-9
+  - https://ipindia.gov.in/acts/patent-act-1970/section-10
