@@ -5,7 +5,6 @@ from fastapi.testclient import TestClient
 
 from patentpath.api.deps import (
     check_db,
-    get_gateway,
     get_ingest_repo,
     get_manifest,
     get_queue,
@@ -14,7 +13,7 @@ from patentpath.api.deps import (
 )
 from patentpath.api.main import create_app
 from patentpath.config import Settings
-from patentpath.llm.gateway import FakeLLM, LLMGateway
+from patentpath.llm.gateway import FakeLLM
 
 SAMPLE = [
     {"id": "001", "title": "Alpha guideline", "year": 2023, "kind": "guideline"},
@@ -165,15 +164,96 @@ def ingest_repo():
 
 
 @pytest.fixture
-def client(settings, db_state, llm, queue, ingest_repo):
+def sample_records():
+    """Predictable patent records for API tests."""
+    return [
+        {
+            "id": "TEST001",
+            "section": "10",
+            "rule": "13",
+            "form": "Form 2",
+            "fee_category": None,
+            "topic": "Patent specification",
+        },
+        {
+            "id": "TEST002",
+            "section": "11A",
+            "rule": "24A",
+            "form": "Form 9",
+            "fee_category": None,
+            "topic": "Patent publication",
+        },
+        {
+            "id": "TEST003",
+            "section": "11B",
+            "rule": "24B",
+            "form": "Form 18",
+            "fee_category": None,
+            "topic": "Patent examination",
+        },
+    ]
+
+
+class FakeDocumentRepository:
+    """In-memory repository for patent API tests."""
+
+    def __init__(self, records):
+        self.records = records
+
+    async def list(self, *, q, filters, limit, offset):
+        records = self.records
+
+        if q:
+            records = [
+                record
+                for record in records
+                if q.casefold() in " ".join(str(value) for value in record.values()).casefold()
+            ]
+
+        for key, value in filters.items():
+            records = [
+                record
+                for record in records
+                if str(record.get(key, "")).casefold() == value.casefold()
+            ]
+
+        total = len(records)
+        return total, records[offset : offset + limit]
+
+    async def get(self, external_id):
+        return next(
+            (record for record in self.records if record["id"] == external_id),
+            None,
+        )
+
+    async def get_page(self, external_id, page_no):
+        if external_id == "TEST001" and page_no == 2:
+            return {
+                "document_id": external_id,
+                "page_no": 2,
+                "text": "Patent specification page two.",
+                "headings": ["Patent Specification", "Claims"],
+            }
+        return None
+
+
+@pytest.fixture
+def client(request, settings, db_state, queue, ingest_repo, sample_records):
     app = create_app(settings)
-    app.dependency_overrides[get_repo] = lambda: FakeRepo(SAMPLE)
-    app.dependency_overrides[check_db] = lambda: db_state["up"]
-    app.dependency_overrides[get_gateway] = lambda: LLMGateway([llm])
-    app.dependency_overrides[get_usage_repo] = lambda: FakeUsage()
-    app.dependency_overrides[get_queue] = lambda: queue
-    app.dependency_overrides[get_ingest_repo] = lambda: ingest_repo
-    app.dependency_overrides[get_manifest] = lambda: MANIFEST
+
+    # Patent endpoint tests use their dedicated records and page fixture.
+    if request.node.path.name == "test_api.py":
+        repository = FakeDocumentRepository(sample_records)
+        app.dependency_overrides[get_repo] = lambda: repository
+        app.dependency_overrides[check_db] = lambda: db_state["up"]
+    else:
+        # Keep the existing shared ingestion/API test setup.
+        app.dependency_overrides[get_repo] = lambda: FakeRepo(SAMPLE)
+        app.dependency_overrides[check_db] = lambda: db_state["up"]
+        app.dependency_overrides[get_usage_repo] = lambda: FakeUsage()
+        app.dependency_overrides[get_queue] = lambda: queue
+        app.dependency_overrides[get_ingest_repo] = lambda: ingest_repo
+        app.dependency_overrides[get_manifest] = lambda: MANIFEST
 
     with TestClient(app) as test_client:
         yield test_client

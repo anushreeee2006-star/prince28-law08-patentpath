@@ -10,7 +10,7 @@ from sqlalchemy.ext.asyncio import async_sessionmaker
 
 from patentpath.config import Settings
 from patentpath.db.ingest_jobs import IngestRepository
-from patentpath.db.models import Document, IngestItem, ParseFailure
+from patentpath.db.models import Chunk, Document, IngestItem, ParseFailure
 from patentpath.llm.gateway import FakeLLM, LLMError, LLMGateway
 from patentpath.workers.ingest import Pace, ingest_document
 
@@ -198,3 +198,29 @@ async def test_a_document_that_keeps_killing_the_worker_is_given_up(world):
     assert await ingest_document(ctx, item_id) == "failed"
     assert "never finished" in (await world["item"](item_id)).error
     assert await world["count"](Document) == 0
+
+
+@pytest.mark.asyncio
+async def test_chunks_survive_extraction_failure_and_refresh_after_retry(world):
+    ctx, llm = world["ctx"], world["llm"]
+    _, (item_id,) = await world["queue"](world["record"]("fees.md"))
+
+    llm.script = [LLMError("HTTP 429: slow down", retryable=False)]
+
+    with pytest.raises(Retry):
+        await ingest_document(ctx, item_id)
+
+    assert await world["count"](Chunk) > 0
+
+    llm.script = [GOOD]
+    ctx["gateway"] = LLMGateway([llm], sleep=no_sleep)
+
+    assert await ingest_document(ctx, item_id) == "done"
+
+    async with ctx["sessionmaker"]() as session:
+        document = await session.scalar(select(Document))
+        chunks = list((await session.scalars(select(Chunk))).all())
+
+    assert chunks
+    assert document.metadata_["doc_kind"] == "rule"
+    assert all(chunk.metadata_["doc_kind"] == "rule" for chunk in chunks)

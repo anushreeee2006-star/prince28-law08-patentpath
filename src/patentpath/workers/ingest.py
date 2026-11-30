@@ -17,7 +17,9 @@ from arq import Retry
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from patentpath.db.chunks import ChunkRepository
 from patentpath.db.models import Document, IngestItem
+from patentpath.ingest.chunk import chunk_pages
 from patentpath.ingest.fetch import (
     RETRYABLE,
     HostGate,
@@ -143,7 +145,7 @@ async def process(
     session: AsyncSession,
     item: IngestItem,
 ) -> tuple[str, int]:
-    """Do the work for one item. Returns (status, pages)."""
+    """Fetch, parse, extract, and chunk one document idempotently."""
     record = dict(item.record)
     with tempfile.TemporaryDirectory() as folder:
         path = await get_file(record, Path(folder), ctx["http"])
@@ -167,6 +169,9 @@ async def process(
     pages = int(document.metadata_.get("pages", 0))
     task = ctx.get("extract")
     note = document.metadata_.get("extract") or {}
+    extraction_problem: Exception | None = None
+    extraction_succeeded = False
+
     if task and (note.get("prompt") != task["version"] or "error" in note):
         await ctx["pace"].wait()
         text = await document_text(session, document, task["chars"])
@@ -185,7 +190,7 @@ async def process(
                 prompt_version=task["version"],
                 error=str(error),
             )
-            raise
+            extraction_problem = error
         except Exception as error:
             await save(
                 session,
@@ -193,15 +198,37 @@ async def process(
                 prompt_version=task["version"],
                 error=str(error),
             )
-            raise Permanent(f"extract: {str(error)[:200]}") from error
+            extraction_problem = Permanent(f"extract: {str(error)[:200]}")
+        else:
+            await save(
+                session,
+                document,
+                prompt_version=task["version"],
+                extraction=result,
+            )
+            extraction_succeeded = True
+            status = "done"
 
-        await save(
-            session,
-            document,
-            prompt_version=task["version"],
-            extraction=result,
+    chunks = ChunkRepository(session)
+    strategy = ctx["settings"].chunk_strategy
+
+    if await chunks.exists(document.id, strategy):
+        if extraction_succeeded:
+            await chunks.refresh_metadata(document.id)
+            await session.commit()
+    else:
+        pieces = chunk_pages(
+            await chunks.pages(document.id),
+            strategy,
+            ctx["settings"].chunk_tokens,
+            ctx["settings"].chunk_overlap,
         )
+        await chunks.replace(document, strategy, pieces)
+        await session.commit()
         status = "done"
+
+    if extraction_problem is not None:
+        raise extraction_problem
 
     return status, pages
 
