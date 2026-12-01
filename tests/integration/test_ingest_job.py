@@ -10,7 +10,14 @@ from sqlalchemy.ext.asyncio import async_sessionmaker
 
 from patentpath.config import Settings
 from patentpath.db.ingest_jobs import IngestRepository
-from patentpath.db.models import Chunk, Document, IngestItem, ParseFailure
+from patentpath.db.models import (
+    Chunk,
+    Document,
+    EmbeddingCache,
+    IngestItem,
+    ParseFailure,
+)
+from patentpath.ingest.embed import FakeEmbedder, TokenPace, embed_chunks
 from patentpath.llm.gateway import FakeLLM, LLMError, LLMGateway
 from patentpath.workers.ingest import Pace, ingest_document
 
@@ -67,6 +74,8 @@ async def world(
         "sessionmaker": db_session_factory,
         "http": None,
         "pace": Pace(6000, sleep=no_sleep),
+        "embedder": FakeEmbedder(),
+        "embed_pace": TokenPace(settings.embed_tpm, sleep=no_sleep),
         "gateway": LLMGateway([llm], sleep=no_sleep),
         "extract": {
             "schema": Notice,
@@ -107,6 +116,11 @@ async def test_a_document_is_ingested_once_however_often_its_job_runs(world):
     assert await ingest_document(ctx, first) == "done", (await world["item"](first)).error
     done = await world["item"](first)
     assert (done.status, done.attempts, done.pages, done.error) == ("done", 1, 1, "")
+
+    embedder = ctx["embedder"]
+    embedding_calls = embedder.calls
+    assert embedding_calls > 0
+    assert await world["count"](EmbeddingCache) > 0
     assert await ingest_document(ctx, first) == "ignored"
 
     _, (again,) = await world["queue"](world["record"]("fees.md"))
@@ -116,6 +130,16 @@ async def test_a_document_is_ingested_once_however_often_its_job_runs(world):
 
     async with ctx["sessionmaker"]() as session:
         document = await session.scalar(select(Document))
+        assert document is not None
+        cached = await embed_chunks(
+            session,
+            ctx["embedder"],
+            ctx["settings"].chunk_strategy,
+            pace=ctx["embed_pace"],
+            document_id=document.id,
+        )
+        assert cached["embedded"] == 0
+        assert ctx["embedder"].calls == embedding_calls
         progress = await IngestRepository(session).progress(job_id)
 
     assert document.metadata_["doc_kind"] == "rule"

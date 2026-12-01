@@ -59,3 +59,20 @@ Full corpus target: + CRI guidelines, fee schedules and 200 sample specification
 - The measured 946 page equivalents are calculated from the 16 IP India files only; FastAPI and EPO files are excluded.
 - The 5,000-page capacity figures are projections for the intended full corpus, not measurements of documents already collected.
 - The 200 sample patent specifications are still a collection gap.
+
+## Vectors (Day 12)
+
+<!-- vectors:start -->
+Measured today: 179 chunks from 77 pages = 2.3 chunks per page, 63,916 tokens.
+
+| | Today | Full target (5,000 pages) |
+|---|---|---|
+| Chunks | 179 | 11,623 |
+| Vectors at 768 numbers | 0.5 MB | 35.7 MB |
+| The same at 3072 numbers | 2.2 MB | 142.8 MB |
+| The same at 256 numbers | 0.2 MB | 11.9 MB |
+| Embedding everything once, list price | Rs 0.91 | Rs 59.14 |
+
+Rule: memory = chunks x numbers per vector x 4 bytes. Allow the same again for the index.
+For 1,000,000 chunks at 768 numbers: 3.1 GB of vectors.
+<!-- vectors:end -->
