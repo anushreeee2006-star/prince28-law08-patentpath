@@ -49,6 +49,14 @@ class Settings(BaseSettings):
     chunk_tokens: int = 400  # the most a chunk may hold
     chunk_overlap: int = 60  # tokens repeated between neighbours (fixed strategy only)
 
+    # Embeddings (Day 12).
+    embed_model: str = "gemini-embedding-001"
+    embed_dims: int = 768
+    embed_base_url: str = "https://generativelanguage.googleapis.com/v1beta/openai"
+    embed_api_key: str = ""
+    embed_batch: int = 16
+    embed_tpm: int = 25000
+
     # Optional Cloudflare R2 object storage.
     r2_account_id: str = ""
     r2_access_key_id: str = ""

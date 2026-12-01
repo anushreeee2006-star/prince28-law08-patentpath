@@ -20,6 +20,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from patentpath.db.chunks import ChunkRepository
 from patentpath.db.models import Document, IngestItem
 from patentpath.ingest.chunk import chunk_pages
+from patentpath.ingest.embed import EmbeddingError, embed_chunks
 from patentpath.ingest.fetch import (
     RETRYABLE,
     HostGate,
@@ -227,6 +228,21 @@ async def process(
         await session.commit()
         status = "done"
 
+    embedder = ctx.get("embedder")
+    if embedder is not None:
+        try:
+            await embed_chunks(
+                session,
+                embedder,
+                strategy,
+                batch=ctx["settings"].embed_batch,
+                pace=ctx["embed_pace"],
+                document_id=document.id,
+            )
+        except EmbeddingError as error:
+            if error.status in (400, 401, 403, 404):
+                raise Permanent(f"embedding: {error}") from error
+            raise
     if extraction_problem is not None:
         raise extraction_problem
 

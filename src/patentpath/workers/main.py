@@ -9,6 +9,7 @@ from patentpath.config import Settings, get_settings
 from patentpath.db.ingest_jobs import IngestRepository
 from patentpath.db.llm_calls import make_recorder
 from patentpath.db.session import make_engine, make_sessionmaker
+from patentpath.ingest.embed import TokenPace, build_embedder
 from patentpath.ingest.fetch import make_client
 from patentpath.llm.doc_meta import DocMeta
 from patentpath.llm.gateway import build_gateway
@@ -39,6 +40,10 @@ async def startup(ctx: dict) -> None:
     )
     ctx["http"] = make_client(2)
     ctx["pace"] = Pace(settings.ingest_rpm)
+    ctx["embedder"] = build_embedder(settings)
+    ctx["embed_pace"] = TokenPace(settings.embed_tpm)
+    if ctx["embedder"] is None:
+        logger.warning("Embedding disabled: no embedding API key configured")
     ctx["extract"] = None
 
     if ctx["gateway"].providers:
@@ -62,6 +67,10 @@ async def startup(ctx: dict) -> None:
 
 
 async def shutdown(ctx: dict) -> None:
+    embedder = ctx.get("embedder")
+    close = getattr(embedder, "aclose", None)
+    if close is not None:
+        await close()
     await ctx["http"].aclose()
     await ctx["engine"].dispose()
 

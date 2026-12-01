@@ -805,3 +805,64 @@ structure
 - Ruff lint: passed.
 - Ruff format: 107 files already formatted.
 - Result: all executed tests and code-quality checks passed. Optional urllib3 SOCKS/PySocks dependency warning remains.
+
+## Day 12 — Milestone 4: Embed the Corpus
+
+- Created `scripts/embed_corpus.py` to embed missing chunk texts and resume safely using `embedding_cache`.
+- Model: `gemini-embedding-001`
+- Dimensions: 768
+- Chunking strategy: `structure`
+- Batch size: 16
+- First test: 32 chunks embedded, 10,945 tokens, 2 API requests, 13 seconds.
+- Full run: remaining 147 chunks embedded, 52,971 tokens, 10 API requests, 126 seconds.
+- PostgreSQL cache verification: 179 vectors saved.
+- Cache-hit verification: 179 texts cached, 0 missing, 0 embedded, 0 API requests.
+- Issue encountered: Gemini response did not include an `index` field. Updated the response parser to sort only when every response item contains an index.
+- Verification: Ruff passed; 8 embedding unit tests passed; Python compilation passed.
+- Created `scripts/check_embedding_cache.py` for read-only cache verification.
+
+**Result: Milestone 4 completed and verified.**
+
+## D12 · Embedding models compared
+
+<!-- embeddings:start -->
+| Model @ size | Hit@5 | MRR | Vectors | MB | ms per question | Best score: answerable (median) | unanswerable (max) |
+|---|---|---|---|---|---|---|---|
+| gemini-embedding-001 @ 768 | 100% | 0.89 | 179 | 0.5 | 213 | 0.70 | 0.65 |
+| gemini-embedding-2 @ 768 | 89% | 0.85 | 179 | 0.5 | 185 | 0.73 | 0.69 |
+| gemini-embedding-001 @ 256 | 100% | 0.72 | 179 | 0.2 | 170 | 0.78 | 0.73 |
+
+Rank of the first right chunk for every question (- = not in the top 20):
+
+| # | Question | gemini-embedding-001 @ 768 | gemini-embedding-2 @ 768 | gemini-embedding-001 @ 256 |
+|---|---|---|---|---|
+| 1 | What are the basic requirements for an invention to be patentable in I | 2 | 1 | 2 |
+| 2 | What does Section 3(k) of the Patents Act exclude? | 1 | 1 | 1 |
+| 3 | What is the filing fee for a student applying for a patent in their ow | 1 | 1 | 4 |
+| 4 | For a soil-moisture sensor, low-cost circuit and mobile app that sched | 1 | 6 | 5 |
+| 5 | What is the difference between a provisional and complete specificatio | 1 | 2 | 1 |
+| 6 | Is a method of agriculture patentable in India? | 1 | 1 | 1 |
+| 7 | If I file a provisional application, when must I file the complete spe | 2 | 1 | 2 |
+| 8 | How long does a patent last in India? | 1 | 1 | 1 |
+| 9 | Which forms are commonly used to apply for a patent and submit the spe | 1 | 1 | 1 |
+<!-- embeddings:end -->
+
+### Day 12 — Milestone 5: Embedding Model Decision
+
+- First full corpus embedding run: 179 chunk texts, 12 API requests, approximately 2.3 minutes (combined run times).
+- Second run (cache verification): embedded=0, requests=0.
+- Selected model: `gemini-embedding-001` at 768 dimensions.
+- Reason: 100% Hit@5 and the best MRR (0.89). The 256-dimensional version also achieved 100% Hit@5 but had a lower MRR (0.72).
+- Lowest best score among answerable questions:
+  - `gemini-embedding-001 @ 768`: 0.587
+  - `gemini-embedding-2 @ 768`: 0.634
+  - `gemini-embedding-001 @ 256`: 0.681
+- Shared incorrect answer: None. The only top-5 miss was Q4 for `gemini-embedding-2 @ 768` (correct result ranked 6th).
+- Selected model's maximum score for the unanswerable question: 0.65.
+
+### One thing that went wrong today, and how I fixed it
+
+- Problem: Gemini's embedding response did not include an `index` field.
+- Cause: The response parser assumed every embedding item contained an index.
+- Fix: Updated the parser to sort only when all response items have an index; otherwise, it preserves the response order.
+- Verification: Ruff checks and embedding tests passed. The full corpus embedding completed successfully.
